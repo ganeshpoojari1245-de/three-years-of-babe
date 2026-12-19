@@ -1800,12 +1800,146 @@
         }
         .wax-seal-btn { animation: sealHalo 2.6s ease-in-out infinite; }
 
+        /* Hero Cover Photo: Apple Music Animated Album Cover (slow Ken Burns) */
+        @keyframes heroKenBurns {
+            0% { transform: scale(1.0) translate3d(0, 0, 0); }
+            50% { transform: scale(1.11) translate3d(-1.5%, -2%, 0); }
+            100% { transform: scale(1.0) translate3d(0, 0, 0); }
+        }
+        .sleeve-bg-img {
+            animation: heroKenBurns 18s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Cinematic Infinite Dual-Row Memory Filmstrip Marquee */
+        .marquee-section {
+            margin: -18px -16px 0;
+            padding: 20px 0 14px;
+            overflow: hidden;
+            position: relative;
+        }
+        .marquee-section::before,
+        .marquee-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 56px;
+            z-index: 4;
+            pointer-events: none;
+        }
+        .marquee-section::before { left: 0; background: linear-gradient(90deg, var(--espresso), transparent); }
+        .marquee-section::after { right: 0; background: linear-gradient(270deg, var(--espresso), transparent); }
+        .marquee-label {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: rgba(214, 168, 104, 0.85);
+            margin-bottom: 14px;
+        }
+        .marquee-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 12px;
+            will-change: transform;
+        }
+        @keyframes marqueeLeft {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes marqueeRight {
+            from { transform: translate3d(-50%, 0, 0); }
+            to { transform: translate3d(0, 0, 0); }
+        }
+        .marquee-track.dir-left { animation: marqueeLeft 46s linear infinite; }
+        .marquee-track.dir-right { animation: marqueeRight 52s linear infinite; }
+        .marquee-track:hover,
+        .marquee-track:active { animation-play-state: paused; }
+        .mini-polaroid {
+            flex-shrink: 0;
+            width: 112px;
+            height: 132px;
+            border-radius: 14px;
+            padding: 5px;
+            background: rgba(31, 22, 19, 0.94);
+            border: 1px solid rgba(214, 168, 104, 0.28);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.35s var(--spring), border-color 0.3s ease;
+        }
+        .mini-polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .mini-polaroid:nth-child(even) { transform: rotate(2deg); }
+        .mini-polaroid:hover,
+        .mini-polaroid:active {
+            transform: scale(1.08) rotate(0deg);
+            border-color: var(--gold-glow);
+            z-index: 3;
+        }
+        .mini-polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 9px;
+        }
+        @media (min-width: 640px) {
+            .mini-polaroid { width: 142px; height: 168px; }
+        }
+
+        /* Subtle Parallax Glass Depth Inside Every Record Sleeve Photo */
+        .sleeve-photo img.parallax-img {
+            transform: scale(1.12) translate3d(0, var(--py, 0px), 0);
+            will-change: transform;
+        }
+        @media (hover: hover) {
+            .record-sleeve:hover .sleeve-photo img.parallax-img {
+                transform: scale(1.17) translate3d(0, var(--py, 0px), 0);
+            }
+        }
+        /* Diagonal Glass Sheen Sweep Across Photo Sleeves */
+        .sleeve-photo::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -75%;
+            width: 55%;
+            height: 140%;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(242, 210, 155, 0.28), transparent);
+            transform: skewX(-22deg);
+            opacity: 0;
+            transition: transform 0.75s var(--spring), opacity 0.4s ease;
+        }
+        .record-sleeve:hover .sleeve-photo::before,
+        .record-sleeve:active .sleeve-photo::before {
+            opacity: 1;
+            transform: translateX(340%) skewX(-22deg);
+        }
+
+        /* Luxury Gentle Cinema Drift Inside Lightbox */
+        @keyframes lbDrift {
+            0%, 100% { transform: scale(1.0) translate3d(0, 0, 0); }
+            50% { transform: scale(1.035) translate3d(0, -4px, 0); }
+        }
+        #lightboxImg:not(.is-swapping) {
+            animation: lbDrift 9s ease-in-out infinite;
+        }
+
         /* Respect Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal-spring { opacity: 1 !important; transform: none !important; transition: none !important; }
             .manifesto-line { opacity: 1 !important; transform: none !important; transition: none !important; }
-            #scrollCue, .click-ripple, #heroSleeve::before, #heroGlow, #mainPlayBtn, .deck-plinth, .wax-seal-btn, #flightPlane, .record-sleeve.card-enter { animation: none !important; }
+            #scrollCue, .click-ripple, #heroSleeve::before, #heroGlow, #mainPlayBtn, .deck-plinth, .wax-seal-btn, #flightPlane, .record-sleeve.card-enter, .sleeve-bg-img, .marquee-track.dir-left, .marquee-track.dir-right, #lightboxImg { animation: none !important; }
             #goldDust { display: none !important; }
             #mainVinylDisc.is-spinning { animation: none !important; }
             .tonearm { transition: none !important; }
@@ -1943,6 +2077,15 @@
             <p class="manifesto-line">you became my favorite adventure,</p>
             <p class="manifesto-line">my quietest peace after long days,</p>
             <p class="manifesto-line is-gold">and even from Goa to Bhopal — you are still home.</p>
+        </section>
+
+        <!-- Cinematic Dual-Row Floating Memory Filmstrip (Tap any photo to open fullscreen) -->
+        <section class="marquee-section" aria-label="Floating memory filmstrip">
+            <div class="marquee-label">✨ Tap any drifting memory to open fullscreen ✨</div>
+            <div class="marquee-rows">
+                <div id="marqueeRow1" class="marquee-track dir-left"></div>
+                <div id="marqueeRow2" class="marquee-track dir-right"></div>
+            </div>
         </section>
 
         <!-- ======================================
@@ -2847,7 +2990,7 @@ document.querySelectorAll('[data-embed-src]').forEach(function(el){ el.src = __a
 
                     card.innerHTML =
                         '<div class="sleeve-photo">' +
-                            '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" decoding="async">' +
+                            '<img class="parallax-img" src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" decoding="async">' +
                             '<span class="photo-tag">' + escapeHtml(item.tag) + '</span>' +
                         '</div>' +
                         '<div class="sleeve-body">' +
@@ -3110,6 +3253,17 @@ document.querySelectorAll('[data-embed-src]').forEach(function(el){ el.src = __a
                     plane.style.left = pct;
                     trail.style.width = pct;
                 }
+
+                // Subtle scroll parallax inside every visible photo sleeve
+                if (!prefersReduced) {
+                    document.querySelectorAll('.sleeve-photo img.parallax-img').forEach((img) => {
+                        const r = img.parentElement.getBoundingClientRect();
+                        if (r.bottom < -60 || r.top > vh + 60) return;
+                        const norm = ((r.top + r.height * 0.5) / vh) - 0.5;
+                        const offset = Math.max(-14, Math.min(14, -norm * 22));
+                        img.style.setProperty('--py', offset.toFixed(1) + 'px');
+                    });
+                }
             }
 
             window.addEventListener('scroll', () => {
@@ -3179,12 +3333,40 @@ document.querySelectorAll('[data-embed-src]').forEach(function(el){ el.src = __a
                 setTimeout(() => ripple.remove(), 650);
             });
 
+            function renderMemoryMarquee() {
+                const r1 = document.getElementById('marqueeRow1');
+                const r2 = document.getElementById('marqueeRow2');
+                if (!r1 || !r2) return;
+                const half = Math.ceil(albumPhotos.length / 2);
+                const firstHalf = albumPhotos.slice(0, half);
+                const secondHalf = albumPhotos.slice(half);
+
+                function populate(target, list) {
+                    target.innerHTML = '';
+                    // Duplicate once for seamless infinite loop
+                    const doubled = list.concat(list);
+                    doubled.forEach((item) => {
+                        const idx = albumPhotos.indexOf(item);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'mini-polaroid';
+                        btn.setAttribute('aria-label', 'Open ' + item.title);
+                        btn.onclick = () => openLightbox(idx);
+                        btn.innerHTML = '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" decoding="async">';
+                        target.appendChild(btn);
+                    });
+                }
+                populate(r1, firstHalf);
+                populate(r2, secondHalf);
+            }
+
             /* --------------------------------------------------
                11. INIT
                -------------------------------------------------- */
             loadTrackSource(0, false);
             updateNowPlayingMeta();
             syncPlayVisuals(false, false);
+            renderMemoryMarquee();
             renderAlbum();
             initReveals();
             initGoldDust();
